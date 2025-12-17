@@ -1,0 +1,6 @@
+openai           # To communicate with the LLM
+groq
+psycopg2-binary          # To connect to the PostgreSQL database
+python-dotenv            # To load your API Key securely from a .env file
+streamlit
+pandas

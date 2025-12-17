@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "product_name": "GlowBot Hydrating Face Wash",
+    "category": "Face Wash",
+    "ingredients": "Aloe Vera, Hyaluronic Acid, Green Tea Extract",
+    "benefits": "Deeply cleanses without drying, boosts hydration, reduces redness.",
+    "price": "$12.99"
+  },
+  {
+    "id": 2,
+    "product_name": "Lumina Vitamin C Serum",
+    "category": "Serum",
+    "ingredients": "15% Vitamin C, Ferulic Acid, Vitamin E",
+    "benefits": "Brightens skin tone, fades dark spots, protects against pollution.",
+    "price": "$24.50"
+  },
+  {
+    "id": 3,
+    "product_name": "VelvetTouch Night Cream",
+    "category": "Moisturizer",
+    "ingredients": "Retinol, Ceramides, Shea Butter",
+    "benefits": "Reduces fine lines, repairs skin barrier overnight, intense moisturization.",
+    "price": "$29.99"
+  },
+  {
+    "id": 4,
+    "product_name": "Zenith Men's Charcoal Scrub",
+    "category": "Scrub",
+    "ingredients": "Activated Charcoal, Walnut Shells, Tea Tree Oil",
+    "benefits": "Exfoliates dead skin, controls oil, prevents acne.",
+    "price": "$15.00"
+  }
+]

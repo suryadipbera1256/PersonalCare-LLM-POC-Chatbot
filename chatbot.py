@@ -2,21 +2,16 @@ import json
 import psycopg2
 from groq import Groq
 import os
-from dotenv import load_dotenv  # Import the dotenv library
+from dotenv import load_dotenv  
 
 # Load environment variables from the .env file
 load_dotenv()
 
-# --- CONFIGURATION ---
-
-# 1. API KEY: Load securely from .env
-# This reads 'API_KEY' from your file 
+# Load  API KEY securely from .env
 client = Groq(
     api_key=os.getenv("API_KEY") 
 )
 
-# 2. DATABASE: Load securely from .env
-# This reads DB credentials from your file 
 DB_CONFIG = {
     "host": os.getenv("DB_HOST"),
     "database": os.getenv("DB_NAME"),
@@ -25,7 +20,7 @@ DB_CONFIG = {
     "port": os.getenv("DB_PORT")
 }
 
-# --- LOAD DATA ---
+# load the data
 def load_product_data():
     try:
         with open('products.json', 'r') as file:
@@ -35,7 +30,7 @@ def load_product_data():
         print("Error: products.json not found.")
         return ""
 
-# --- DATABASE LOGGING ---
+# Database loging
 def log_to_db(user_text, ai_text):
     try:
         conn = psycopg2.connect(**DB_CONFIG)
@@ -54,7 +49,7 @@ def log_to_db(user_text, ai_text):
     except Exception as e:
         print(f"Database Log Error: {e}")
 
-# --- CHATBOT LOGIC ---
+# chatbot logic
 def get_ai_response(user_input, product_context):
     
     system_instruction = f"""
@@ -75,16 +70,16 @@ def get_ai_response(user_input, product_context):
                 {"role": "system", "content": system_instruction},
                 {"role": "user", "content": user_input}
             ],
-            # Using the supported model for 2025
+            
             model="llama-3.3-70b-versatile", 
         )
         return chat_completion.choices[0].message.content
     except Exception as e:
         return f"AI Error: {e}"
 
-# --- MAIN EXECUTION ---
+# Main function to run the chatbot in console
 def main():
-    print("--- PersonalCare-LLM-POC-Chatbot Started (Type 'quit' to exit) ---")
+    print("PersonalCare-LLM-POC-Chatbot Started (Type 'quit' to exit)")
     
     product_context = load_product_data()
     if not product_context:

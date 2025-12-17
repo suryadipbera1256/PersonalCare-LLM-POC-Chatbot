@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Page Config (Tab Title & Icon)
-st.set_page_config(page_title="Lili", page_icon="🙋‍♀️")
+st.set_page_config(page_title="LiLi", page_icon="🤖")
 
 # Load API Key & DB Credentials
 client = Groq(api_key=os.getenv("API_KEY"))
@@ -40,7 +40,7 @@ def log_to_db(user_text, ai_text):
         conn = psycopg2.connect(**DB_CONFIG)
         cursor = conn.cursor()
         query = "INSERT INTO chat_logs (session_id, user_query, ai_response) VALUES (%s, %s, %s)"
-        # We use 'streamlit_session' as the ID for now
+        # use 'streamlit_session' as the ID for now
         cursor.execute(query, ('streamlit_session', user_text, ai_text))
         conn.commit()
         cursor.close()
@@ -74,9 +74,9 @@ def get_ai_response(user_input, product_context):
     except Exception as e:
         return f"I encountered an error: {e}"
 
-# --- 3. STREAMLIT UI LAYOUT ---
+# STREAMLIT UI LAYOUT ---
 
-st.title("✨ GlowGuide AI")
+st.title("🙋‍♀️ LiLi AI")
 st.markdown("Your personal assistant for grooming and skincare advice.")
 
 # Load Data

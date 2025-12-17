@@ -1,7 +1,4 @@
 from groq import Groq
-
-# PASTE KEY BELOW INSIDE THE QUOTES
-# Make sure NO SPACES are before or after the key!
 my_key = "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"
 
 try:

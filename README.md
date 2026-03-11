@@ -7,7 +7,45 @@
 
 **LiLi AI** is an intelligent chatbot designed to act as a domain expert for personal care and grooming products. Built as a Proof of Concept (POC), it demonstrates the integration of Large Language Models (LLMs) with structured SQL databases and strict operational guardrails.
 
----
+## Architecture & Data Flow
+```mermaid
+flowchart LR
+  classDef frontend fill:#0f172a,stroke:#334155,color:#fff,stroke-width:2px
+  classDef backend fill:#1e293b,stroke:#0891b2,color:#fff,stroke-width:2px
+  classDef ai fill:#312e81,stroke:#6366f1,color:#fff,stroke-width:2px
+  classDef db fill:#064e3b,stroke:#10b981,color:#fff,stroke-width:2px
+
+  subgraph UI [User Interface]
+    S(Streamlit Web App)
+  end
+  class UI frontend
+
+  subgraph Backend [App Logic and Guardrails]
+    direction TB
+    Input(User Query) --> Guard{Check Returns or Offers}
+    Guard -- Pass --> Context(Inject Product Data from JSON)
+    Context --> Prompt(Format System Instructions)
+  end
+  class Backend backend
+
+  subgraph LLM [AI Engine]
+    Llama(Groq API Llama-3.3-70b)
+  end
+  class LLM ai
+
+  subgraph DB [Audit Logging]
+    PG(PostgreSQL Database Session History)
+  end
+  class DB db
+
+  UI --> Input
+  Prompt --> Llama
+  Llama --> Response(AI Response)
+  Response --> UI
+  Guard -- Triggered --> Handoff(Human Support Handoff)
+  Handoff --> UI
+  UI -. Logs Interaction .-> PG
+```
 
 ## Features
 
